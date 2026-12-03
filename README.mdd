@@ -61,4 +61,16 @@ Tools
 
 Main File
 
+
+## Web Application (Creativity Bonus)
+
+A simple web prototype in the `Application` folder lets a student submit an IT issue
+and see the responsible support team.
+
+The team shown comes from `reasoning_results.js`, which contains the `assigned_To`
+results exported from Protégé after running the HermiT reasoner. The app does not run
+HermiT itself. After changing the ontology, re-run HermiT and update this file.
+
+To run it, open `Application/index.html` in a browser.
+
 Smart IT Help Desk.owl
