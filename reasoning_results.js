@@ -4,7 +4,7 @@ window.REASONING_RESULTS = {
   "source": "HermiT reasoner output from Protégé (Smart_IT_Help_Desk.owl)",
   "property": "assignedTo",
   "propertyChain": "affects o support_edby -> assigned_To",
-  "exportedOn": "REPLACE_WITH_EXPORT_DATE",
+  "exportedOn":"2026-12-03",
   "results": [
     {
       "issueType": "LMS Login Problem",
