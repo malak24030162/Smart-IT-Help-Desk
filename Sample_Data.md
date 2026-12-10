@@ -1,46 +1,53 @@
-Smart IT Help Desk – Sample Data
+# Smart IT Help Desk - Sample Data
 
-1. Users
+This file contains sample individuals and relationships used in the ontology.
 
-- Student
-- Admin
+## 1. Support Teams
 
-2. IT Issues
+| Individual | Description |
+|---|---|
+| lms_team1 | LMS Support Team |
+| wifi_team1 | Wi-Fi Support Team |
+| email_team1 | Email Support Team |
 
-- loginProblem1 (LoginIssue)
-- wifiProblem1 (WiFiIssue)
-- emailProblem1 (EmailIssue)
+## 2. Services
 
-3. Services
+| Individual | Description |
+|---|---|
+| lms_service1 | University Learning Management System |
+| wifi_service1 | University Wi-Fi Service |
+| email_service1 | University Email Service |
 
-- lmsService1 (LMS)
-- wifiService1 (UniversityWiFi)
-- emailService1 (UniversityEmail)
+## 3. IT Issues
 
-4. Support Teams
+| Individual | Description |
+|---|---|
+| login_problem1 | Student cannot log in to the LMS |
+| wifi_problem1 | Student cannot connect to university Wi-Fi |
+| email_problem1 | Student cannot access university email |
 
-- lmsTeam1 (LMSSupportTeam)
-- wifiTeam1 (NetworkSupportTeam)
-- emailTeam1 (EmailSupportTeam)
+## 4. Service Support Relationships
 
-5. Object Property Assertions
+| Service | support_edby | Support Team |
+|---|---|---|
+| lms_service1 | support_edby | lms_team1 |
+| wifi_service1 | support_edby | wifi_team1 |
+| email_service1 | support_edby | email_team1 |
 
-Affects
+## 5. Issue Relationships
 
-- loginProblem1 affects lmsService1
-- wifiProblem1 affects wifiService1
-- emailProblem1 affects emailService1
+| Issue | affects | Service |
+|---|---|---|
+| login_problem1 | affects | lms_service1 |
+| wifi_problem1 | affects | wifi_service1 |
+| email_problem1 | affects | email_service1 |
 
-Supported By
+## 6. Expected Inference
 
-- lmsService1 supportedBy wifiTeam1 (current test state)
-- wifiService1 supportedBy wifiTeam1
-- emailService1 supportedBy emailTeam1
+| IT Issue | Expected Assigned Team |
+|---|---|
+| login_problem1 | lms_team1 |
+| wifi_problem1 | wifi_team1 |
+| email_problem1 | email_team1 |
 
-6. Inferred Assignment
-
-The ontology uses the property chain:
-
-"affects o supportedBy → assignedTo"
-
-The HermiT reasoner infers the assigned support team based on the affected service and its support team.
+The HermiT reasoner uses the relationships between issues, services, and support teams to infer the responsible team.
