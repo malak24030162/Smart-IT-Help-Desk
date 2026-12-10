@@ -1,19 +1,20 @@
 // Reasoning results exported from Protégé after running HermiT.
 // Edit this file after changing the ontology and re-running the reasoner.
+
 window.REASONING_RESULTS = {
   "source": "HermiT reasoner output from Protégé (Smart_IT_Help_Desk.owl)",
   "property": "assignedTo",
   "propertyChain": "affects o support_edby -> assigned_To",
-  "exportedOn":"2026-12-03",
+  "exportedOn": "2026-12-10",
   "results": [
     {
       "issueType": "LMS Login Problem",
       "issue": "login_problem1",
       "service": "lms_service1",
       "serviceLabel": "LMS",
-      "supportedBy": "wifi_team1",
-      "assignedTo": "wifi_team1",
-      "teamLabel": "Network Support Team"
+      "supportedBy": "lms_team1",
+      "assignedTo": "lms_team1",
+      "teamLabel": "LMS Support Team"
     },
     {
       "issueType": "University Wi-Fi Problem",
