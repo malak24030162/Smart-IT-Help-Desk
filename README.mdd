@@ -1,76 +1,108 @@
-Smart IT Help Desk
+# Smart IT Help Desk Ontology
 
-Project Overview
+## Project Overview
+Smart IT Help Desk is an ontology-based university IT support system. It helps students report technical problems and automatically identifies the appropriate support team using ontology reasoning.
 
-Smart IT Help Desk is an ontology-based knowledge representation and reasoning system developed using Protégé.
+The project uses:
+- Protégé to build and manage the ontology.
+- OWL to represent knowledge.
+- Owlready2 to load and manipulate the ontology using Python.
+- HermiT Reasoner to infer relationships and support team assignments.
+- Gradio to provide a simple web application.
 
-The system helps university students identify the correct IT support team for common technical problems, such as LMS login issues, Wi-Fi connection failures, and university email access problems.
+## Main Objectives
+- Represent university IT support knowledge.
+- Organize IT issues, services, and support teams.
+- Connect reported problems to the affected services.
+- Automatically infer the responsible support team.
+- Allow students to submit support tickets.
+- Allow administrators to track and update ticket status.
 
-Project Objectives
+## Ontology Components
 
-- Identify the service affected by an IT issue.
-- Identify the support team responsible for each service.
-- Use logical reasoning to infer the appropriate support team.
-- Reduce incorrect assignment of technical problems.
+### Main Classes
+- Login_Issue
+- Wifi_Issue
+- Email_Issue
+- LMS_Support_Team
+- Wifi_Support_Team
+- Email_Support_Team
 
-Main Ontology Classes
+### Main Individuals
+- login_problem1
+- wifi_problem1
+- email_problem1
+- lms_service1
+- wifi_service1
+- email_service1
+- lms_team1
+- wifi_team1
+- email_team1
 
-- User
-  - Student
-  - Admin
-- ITIssue
-  - LoginIssue
-  - WiFiIssue
-  - EmailIssue
-- Service
-  - LMS
-  - UniversityWiFi
-  - UniversityEmail
-- SupportTeam
-  - LMSSupportTeam
-  - NetworkSupportTeam
-  - EmailSupportTeam
+### Object Properties
+- affects: connects an IT issue to the affected service.
+- assigned_To: connects an issue to its responsible support team.
+- support_edby: connects a service to its supporting team.
+- has_services: connects a support team to its services.
 
-Object Properties
+## Reasoning Process
+The system uses the HermiT reasoner through Owlready2.
 
-- affects
-- supportedBy
-- assignedTo
-- hasService
+When an issue affects a service, the reasoner uses the service support relationship to infer the responsible support team.
 
-Reasoning
+Example:
+1. A login problem affects the LMS service.
+2. The LMS service is supported by the LMS support team.
+3. The reasoner infers that the login problem is assigned to the LMS support team.
 
-The ontology uses the HermiT reasoner in Protégé.
+## Web Application
 
-A property chain allows the system to infer the support team assigned to an issue based on the affected service and its responsible support team.
+The Gradio application provides two main sections:
 
-Testing
+### Student Portal
+- Enter student name.
+- Select the technical problem.
+- Describe the problem.
+- Submit a support ticket.
+- Receive a ticket number.
+- View the inferred support team and ticket status.
 
-The project includes:
+### Admin Dashboard
+- View submitted tickets.
+- Refresh the ticket list.
+- Select a ticket number.
+- Update its status to:
+  - Open
+  - In Progress
+  - Resolved
 
-- Class instance queries using DL Query.
-- Testing inferred support team assignments.
-- Changing the support team of a service and checking the updated inference.
-
-Tools
-
+## Technologies Used
 - Protégé
 - OWL
+- Python
+- Owlready2
 - HermiT Reasoner
-- DL Query
+- Gradio
+- Google Colab
 
-Main File
+## How to Run
+1. Open the Google Colab notebook.
+2. Run the installation cell.
+3. Upload the Smart IT Help Desk.owl file.
+4. Run the ontology loading cell.
+5. Check service-support relationships.
+6. Run the HermiT reasoner.
+7. Run the inferred assignment checks.
+8. Run the final Gradio application cell.
+9. Open the generated Gradio public URL.
 
+## Testing
+The application was tested using:
+- LMS Login Problem
+- Wi-Fi Connection Problem
+- University Email Problem
 
-## Web Application (Creativity Bonus)
+The ticket submission and support team assignment were tested for all three problem types. Ticket status updates were also tested through the Admin Dashboard.
 
-A simple web prototype in the `Application` folder lets a student submit an IT issue
-and see the responsible support team.
-
-The team shown comes from `reasoning_results.js`, which contains the `assigned_To`
-results exported from Protégé after running the HermiT reasoner. The app does not run
-HermiT itself. After changing the ontology, re-run HermiT and update this file.
-
-To run it, open `Application/index.html` in a browser.
-
-Smart IT Help Desk.owl
+## Important Note
+The current Gradio application stores submitted tickets in Python memory during the active Colab session. Tickets are not permanently stored in a database and may be lost when the runtime stops.
