@@ -1,43 +1,98 @@
-Smart IT Help Desk – Test Cases
+# Smart IT Help Desk - Test Cases
 
-Test Case 1: Login Issue Classification
+## Test Case 1: LMS Login Problem
 
-- Input: loginProblem1
-- Expected Result: The system recognizes it as a LoginIssue.
-- Actual Result: loginProblem1 appeared in the DL Query results.
-- Status: Passed
+**Input:**
+- Student Name: Test Student
+- Issue Type: LMS Login Problem
+- Description: Cannot log in to the university LMS.
 
-Test Case 2: Wi-Fi Issue Classification
+**Expected Result:**
+- Ticket submitted successfully.
+- A ticket number is generated.
+- The reasoner identifies the LMS support team.
+- Initial ticket status is Open.
 
-- Input: wifiProblem1
-- Expected Result: The system recognizes it as a WiFiIssue.
-- Actual Result: wifiProblem1 appeared in the DL Query results.
-- Status: Passed
+**Actual Result:** Passed.
 
-Test Case 3: Email Issue Classification
+## Test Case 2: Wi-Fi Connection Problem
 
-- Input: emailProblem1
-- Expected Result: The system recognizes it as an EmailIssue.
-- Actual Result: emailProblem1 appeared in the DL Query results.
-- Status: Passed
+**Input:**
+- Student Name: Test Student
+- Issue Type: Wi-Fi Connection Problem
+- Description: Cannot connect to university Wi-Fi.
 
-Test Case 4: Automatic Support Team Inference
+**Expected Result:**
+- Ticket submitted successfully.
+- A ticket number is generated.
+- The reasoner identifies the Wi-Fi support team.
+- Initial ticket status is Open.
 
-- Input: loginProblem1 affects lmsService1, and lmsService1 is supportedBy lmsTeam1.
-- Expected Result: The reasoner infers that loginProblem1 is assignedTo lmsTeam1.
-- Actual Result: The inferred assignment appeared in Protégé.
-- Status: Passed
+**Actual Result:** Passed.
 
-Test Case 5: Changing the Support Team
+## Test Case 3: University Email Problem
 
-- Input: The supportedBy relation of lmsService1 was changed from lmsTeam1 to wifiTeam1.
-- Expected Result: The inferred assignedTo relation changes to wifiTeam1.
-- Actual Result: loginProblem1 appeared as assignedTo wifiTeam1 after running HermiT.
-- Status: Passed
+**Input:**
+- Student Name: Test Student
+- Issue Type: University Email Problem
+- Description: Cannot access university email.
 
-Test Case 6: DL Query by Support Team
+**Expected Result:**
+- Ticket submitted successfully.
+- A ticket number is generated.
+- The reasoner identifies the Email support team.
+- Initial ticket status is Open.
 
-- Query: assignedTo value wifiTeam1
-- Expected Result: Issues assigned to wifiTeam1 are returned.
-- Actual Result: loginProblem1 and wifiProblem1 appeared.
-- Status: Passed
+**Actual Result:** Passed.
+
+## Test Case 4: Empty Student Name
+
+**Input:**
+- Student Name: Empty
+- Issue Type: LMS Login Problem
+- Description: Cannot log in.
+
+**Expected Result:**
+- The application displays a validation message asking for the student name.
+
+## Test Case 5: Empty Problem Description
+
+**Input:**
+- Student Name: Test Student
+- Issue Type: Wi-Fi Connection Problem
+- Description: Empty
+
+**Expected Result:**
+- The application displays a validation message asking for the problem description.
+
+## Test Case 6: Update Ticket Status
+
+**Input:**
+- Select an existing ticket.
+- Change its status from Open to In Progress.
+
+**Expected Result:**
+- The application confirms the status update.
+- The ticket list displays In Progress.
+
+**Actual Result:** Tested successfully.
+
+## Test Case 7: Resolve Ticket
+
+**Input:**
+- Select an existing ticket.
+- Change its status to Resolved.
+
+**Expected Result:**
+- The application confirms the status update.
+- The ticket list displays Resolved.
+
+**Actual Result:** Tested successfully.
+
+## Test Summary
+
+The three main issue submission scenarios were tested successfully.
+
+The Admin Dashboard was also tested for ticket status updates.
+
+The application includes basic validation for missing student names, missing issue selections, and empty problem descriptions.
