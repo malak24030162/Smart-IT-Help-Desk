@@ -1,0 +1,55 @@
+SMART IT HELP DESK – TEST CASES
+
+Test Case 1: Login Issue Classification - Input: login_problem1 -
+Expected Result: The individual is classified as Login_Issue. - Actual
+Result: login_problem1 is returned by the Login_Issue DL Query. -
+Status: Passed (as recorded in the project test notes).
+
+Test Case 2: Wi-Fi Issue Classification - Input: wifi_problem1 -
+Expected Result: The individual is classified as Wifi_Issue. - Actual
+Result: wifi_problem1 is returned by the Wifi_Issue DL Query. - Status:
+Passed (as recorded in the project test notes).
+
+Test Case 3: Email Issue Classification - Input: email_problem1 -
+Expected Result: The individual is classified as Email_Issue. - Actual
+Result: email_problem1 is returned by the Email_Issue DL Query. -
+Status: Passed (as recorded in the project test notes).
+
+Test Case 4: Automatic Support Team Inference - Input facts: 1.
+login_problem1 affects lms_service1. 2. lms_service1 support_edby
+lms_team1. - Applicable axiom: affects o support_edby -> assigned_To. -
+Expected Result: HermiT infers login_problem1 assigned_To lms_team1. -
+Actual Result: The inferred assignment was observed in Protégé. -
+Status: Passed (as recorded in the project test notes).
+
+Test Case 5: Changing a Service’s Support Team - Original fact:
+wifi_service1 support_edby wifi_team1. - Change: Temporarily replace the
+support team with email_team1. - Expected Result after rerunning HermiT:
+wifi_problem1 is inferred to be assigned_To email_team1. - Actual
+Result: The changed assignment was observed after rerunning HermiT; the
+original wifi_team1 relationship was then restored. - Status: Passed
+(based on the demonstrated change test).
+
+Test Case 6: DL Query by Support Team - Query: assigned_To value
+wifi_team1 - Expected Result in the original ontology state:
+wifi_problem1 is returned. - Actual Result: The query result should be
+checked after running HermiT with the original service relationships
+restored. - Status: Verify in Protégé before final submission.
+
+Test Case 7: Integrated Application – Student Ticket Submission - Input:
+Student name, selected issue type, and problem description. - Expected
+Result: The application runs reasoning and displays the responsible
+support team with a ticket number and Open status. - Actual Result: LMS
+Login, Wi-Fi, and University Email ticket submissions were tested, and
+the expected support teams were displayed. - Status: Passed (based on
+the application tests reported).
+
+Test Case 8: Ticket Status Management - Input: Select a ticket in the
+Admin Dashboard and change its status. - Expected Result: The selected
+ticket status is updated and shown in the ticket list. - Actual Result:
+Not recorded in the available test notes. - Status: Pending
+verification.
+
+Important: Before submission, run HermiT and confirm the DL Query
+results for the original ontology state. Also test the Admin Dashboard
+status update if it will be demonstrated.
