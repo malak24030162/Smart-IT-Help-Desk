@@ -1,0 +1,46 @@
+SMART IT HELP DESK – SAMPLE DATA
+
+The following individuals and relationships are included in the supplied
+OWL ontology.
+
+1.  Users
+
+-   Student
+-   Admin
+
+2.  IT Issues
+
+-   login_problem1 (Login_Issue)
+-   wifi_problem1 (Wifi_Issue)
+-   email_problem1 (Email_Issue)
+
+3.  Services
+
+-   lms_service1 (LMS)
+-   wifi_service1 (University_Wiifi)
+-   email_service1 (University_Email)
+
+4.  Support Teams
+
+-   lms_team1 (LMS_Support_Team)
+-   wifi_team1 (Network_Support_Team)
+-   email_team1 (Email_Support_Team)
+
+5.  Object Property Assertions
+
+affects: - login_problem1 affects lms_service1 - wifi_problem1 affects
+wifi_service1 - email_problem1 affects email_service1
+
+support_edby: - lms_service1 support_edby lms_team1 - wifi_service1
+support_edby wifi_team1 - email_service1 support_edby email_team1
+
+6.  Inferred Assignments in the Original OWL State Using the property
+    chain affects o support_edby -> assigned_To, HermiT can infer:
+
+-   login_problem1 assigned_To lms_team1
+-   wifi_problem1 assigned_To wifi_team1
+-   email_problem1 assigned_To email_team1
+
+Note: The relationships above describe the original state of the
+supplied OWL file. During the change test, one service relationship is
+temporarily modified and then restored.

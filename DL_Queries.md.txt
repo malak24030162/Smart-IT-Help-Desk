@@ -1,0 +1,32 @@
+SMART IT HELP DESK – DL QUERIES
+
+Run these queries in Protégé using the DL Query tab. Set the result type
+to Instances.
+
+Query 1: Login Issues - Query: Login_Issue - Expected individual:
+login_problem1 - Purpose: Finds individuals classified as Login_Issue.
+
+Query 2: Wi-Fi Issues - Query: Wifi_Issue - Expected individual:
+wifi_problem1 - Purpose: Finds individuals classified as Wifi_Issue.
+
+Query 3: Email Issues - Query: Email_Issue - Expected individual:
+email_problem1 - Purpose: Finds individuals classified as Email_Issue.
+
+Query 4: Issues Assigned to the Wi-Fi Team - Query: assigned_To value
+wifi_team1 - Expected individual in the original ontology state:
+wifi_problem1 - Purpose: Finds issues inferred to be assigned to
+wifi_team1.
+
+Query 5: Issues Assigned to the LMS Team - Query: assigned_To value
+lms_team1 - Expected individual in the original ontology state:
+login_problem1 - Purpose: Finds issues inferred to be assigned to
+lms_team1.
+
+Query 6: Issues Assigned to the Email Team - Query: assigned_To value
+email_team1 - Expected individual in the original ontology state:
+email_problem1 - Purpose: Finds issues inferred to be assigned to
+email_team1.
+
+Note: The assignment queries depend on running the HermiT reasoner first
+so that inferred property values are available. Results can change when
+a service’s support team relationship is changed.
